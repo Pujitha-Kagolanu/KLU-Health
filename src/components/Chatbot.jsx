@@ -1,16 +1,42 @@
 import { useState, useRef, useEffect } from 'react'
 import { MessageSquare, Send, X, Bot, Sparkles } from 'lucide-react'
 
+const parseBoldText = (text) => {
+    if (!text) return ''
+    
+    // Replace <b>tags</b> with **markdown**
+    let processedText = text.replace(/<b>(.*?)<\/b>/g, '**$1**')
+    
+    const regex = /(\*\*|__)(.*?)\1/g
+    const parts = []
+    let lastIndex = 0
+    let match
+
+    while ((match = regex.exec(processedText)) !== null) {
+        if (match.index > lastIndex) {
+            parts.push(processedText.substring(lastIndex, match.index))
+        }
+        parts.push(<strong key={match.index} className="font-extrabold">{match[2]}</strong>)
+        lastIndex = regex.lastIndex
+    }
+
+    if (lastIndex < processedText.length) {
+        parts.push(processedText.substring(lastIndex))
+    }
+
+    return parts.length > 0 ? parts : processedText
+}
+
 export function Chatbot() {
     const [isOpen, setIsOpen] = useState(false)
     const [messages, setMessages] = useState([
-        { role: 'bot', text: 'Hello! I am your KLU Health Assistant. How can I help you today? Please note I only answer health-related queries.' }
+        { role: 'bot', text: 'Hello! I am your KL Virtual Med Assistant. How can I help you today? Please note I only answer health-related queries.' }
     ])
     const [input, setInput] = useState('')
     const [loading, setLoading] = useState(false)
     const messagesEndRef = useRef(null)
 
-    const GEMINI_API_KEY = "AIzaSyC0z4VXRcWMM0rjATesDQps82bLfCwLcvc"
+    const GEMINI_API_KEY = "AIzaSyBkYdjiePkJcS8C3Kq3WWJBJ-EhpZp-k6A"
     const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`
 
     useEffect(() => {
@@ -61,7 +87,7 @@ export function Chatbot() {
         setLoading(true)
 
         try {
-            const prompt = `You are a helpful healthcare chatbot for KLU Hospitals. 
+            const prompt = `You are a helpful healthcare chatbot for KL Virtual Med. 
 IMPORTANT RULE: You MUST ONLY answer health-related and medical queries. 
 If the user asks about anything unrelated to health, medicine, doctors, or wellness, politely decline and state that you are only programmed to answer health inquiries.
 User Query: ${userMsg}`
@@ -108,8 +134,8 @@ User Query: ${userMsg}`
                     <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-50 dark:bg-slate-950/40">
                         {messages.map((msg, idx) => (
                             <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                                <div className={`max-w-[80%] p-3 rounded-2xl text-sm ${msg.role === 'user' ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200'}`}>
-                                    {msg.text}
+                                <div className={`max-w-[80%] p-3 rounded-2xl text-sm whitespace-pre-wrap ${msg.role === 'user' ? 'bg-emerald-600 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200'}`}>
+                                    {parseBoldText(msg.text)}
                                 </div>
                             </div>
                         ))}

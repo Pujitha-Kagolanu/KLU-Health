@@ -7,40 +7,6 @@ export function LandingPage() {
 
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-300 font-sans">
-            {/* Landing Navbar */}
-            <nav className="border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md sticky top-0 z-50">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-                    <span className="text-lg font-black tracking-widest text-slate-900 dark:text-slate-50">
-                        KLU HOSPITALS
-                    </span>
-
-                    <div className="flex items-center gap-4">
-                        <button
-                            onClick={toggleTheme}
-                            className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-                        >
-                            {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-500" /> : <Moon className="w-4 h-4 text-indigo-600" />}
-                        </button>
-
-                        {user ? (
-                            <Link
-                                to="/portal"
-                                className="px-4 py-2 bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-slate-200 text-white dark:text-slate-900 rounded-xl text-xs font-bold tracking-widest transition shadow-sm"
-                            >
-                                PORTAL
-                            </Link>
-                        ) : (
-                            <Link
-                                to="/login"
-                                className="px-4 py-2 bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-slate-200 text-white dark:text-slate-900 rounded-xl text-xs font-bold tracking-widest transition shadow-sm"
-                            >
-                                SIGN IN
-                            </Link>
-                        )}
-                    </div>
-                </div>
-            </nav>
-
             {/* Hero Section with BG */}
             <div className="relative py-32 sm:py-48 flex items-center justify-center bg-cover bg-center" style={{ backgroundImage: "linear-gradient(to right, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.7)), url('https://www.kluniversity.in/blog/images/best-engineering-university.jpg')" }}>
                 <div className="max-w-4xl mx-auto px-4 text-center relative z-10 text-white">
@@ -51,7 +17,7 @@ export function LandingPage() {
                         Smarter Healthcare Schedules <br/> For The Modern Patient
                     </h1>
                     <p className="mt-6 text-sm sm:text-base text-slate-300 max-w-xl mx-auto leading-relaxed">
-                        Precision treatment protocols powered by KLU institutional support mechanisms. Book priority clinic appointments with industry experts.
+                        Precision treatment protocols powered by KL Virtual Med institutional support mechanisms. Book priority clinic appointments with industry experts.
                     </p>
 
                     <div className="mt-8 flex justify-center">
@@ -74,7 +40,7 @@ export function LandingPage() {
                         <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 tracking-widest uppercase block mb-2">FOUNDATIONAL EXCELLENCE</span>
                         <h2 className="text-2xl font-extrabold tracking-tight mb-4 text-slate-900 dark:text-white uppercase">World-Class Infrastructure</h2>
                         <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
-                            Harnessing years of academic breakthroughs, KLU Hospitals deliver uncompromised administrative workflows for continuous optimization across critical healthcare channels.
+                            Harnessing years of academic breakthroughs, KL Virtual Med delivers uncompromised administrative workflows for continuous optimization across critical healthcare channels.
                         </p>
                         <ul className="space-y-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
                             <li className="flex items-center gap-2">✔ 24/7 Priority Emergency Management</li>
@@ -82,7 +48,7 @@ export function LandingPage() {
                         </ul>
                     </div>
                     <div className="order-1 md:order-2 rounded-2xl overflow-hidden shadow-md">
-                        <img src="https://www.kluniversity.in/skill-development/images/AboutKL.jpg" alt="About KLU" className="w-full h-64 object-cover hover:scale-105 transition duration-500" />
+                        <img src="https://www.kluniversity.in/skill-development/images/AboutKL.jpg" alt="About KL Virtual Med" className="w-full h-64 object-cover hover:scale-105 transition duration-500" />
                     </div>
                 </div>
 
@@ -138,7 +104,7 @@ export function LandingPage() {
             <footer className="bg-slate-900 text-slate-400 border-t border-slate-800 py-12 transition-colors duration-300">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
                     <div>
-                        <span className="text-base font-black tracking-widest text-white block mb-4 uppercase">KLU HOSPITALS</span>
+                        <span className="text-base font-black tracking-widest text-white block mb-4 uppercase">KL VIRTUAL MED</span>
                         <p className="text-xs leading-relaxed">Pioneering medical interventions coupled with optimized virtual administration infrastructure.</p>
                     </div>
                     <div>
@@ -169,7 +135,7 @@ export function LandingPage() {
                     </div>
                 </div>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-[10px] text-slate-600 mt-12 pt-6 border-t border-slate-800 tracking-wider uppercase font-bold">
-                    &copy; 2026 KLU Medical Center. ALL RIGHTS RESERVED.
+                    &copy; 2026 KL Virtual Med Center. ALL RIGHTS RESERVED.
                 </div>
             </footer>
         </div>

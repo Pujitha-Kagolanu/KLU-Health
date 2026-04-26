@@ -15,7 +15,7 @@ function AppContent() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300 flex flex-col">
-      {(location.pathname === '/portal' || location.pathname.startsWith('/admin')) && <Navbar />}
+      <Navbar />
       <div className="flex-1">
         <Routes>
           {/* Public Landing */}

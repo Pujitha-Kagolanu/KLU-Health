@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Navigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
+import { ConnectVirtually } from '../components/ConnectVirtually'
 import {
     Calendar, Clock, ShoppingCart, FileText, CheckCircle,
     Award, ShieldAlert, CheckSquare, Plus, CreditCard, X, ChevronDown
@@ -279,7 +280,7 @@ export function Dashboard() {
                     key: RAZORPAY_KEY,
                     amount: 50000, 
                     currency: 'INR',
-                    name: 'KLU HOSPITALS',
+                    name: 'KL Virtual Med',
                     description: 'Healthcare Consult Fee',
                     handler: function (response) {
                         finalizeBooking()
@@ -374,7 +375,7 @@ export function Dashboard() {
         doc.setTextColor(255, 255, 255)
         doc.setFontSize(24)
         doc.setFont("helvetica", "bold")
-        doc.text('KLU HOSPITALS', 20, 25)
+        doc.text('KL VIRTUAL MED', 20, 25)
         
         doc.setFontSize(10)
         doc.setFont("helvetica", "normal")
@@ -389,7 +390,7 @@ export function Dashboard() {
         doc.setFontSize(10)
         doc.setFont("helvetica", "normal")
         doc.text(`Date: ${new Date().toLocaleString('en-IN')}`, 20, 65)
-        doc.text(`Invoice No: KLU-${Math.floor(100000 + Math.random() * 900000)}`, 20, 72)
+        doc.text(`Invoice No: KLVM-${Math.floor(100000 + Math.random() * 900000)}`, 20, 72)
         doc.text(`Patient Name: ${pharmaPatientName || 'Anonymous Patient'}`, 20, 79)
         
         // Table Headers
@@ -431,7 +432,7 @@ export function Dashboard() {
         // Footer
         doc.setFontSize(8)
         doc.setTextColor(148, 163, 184) // slate-400
-        doc.text('Thank you for choosing KLU Hospitals. Get well soon!', 105, 280, { align: 'center' })
+        doc.text('Thank you for choosing KL Virtual Med. Get well soon!', 105, 280, { align: 'center' })
         
         doc.save(`Bill_${pharmaPatientName || 'Patient'}.pdf`)
         setCart([])
@@ -456,6 +457,10 @@ export function Dashboard() {
 
                 {/* --- TAB CONTENT AREA ONLY (Sidebar removed) --- */}
                 <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm p-6">
+
+                    {activeTab === 'connect_virtually' && (user.role === 'patient' || user.role === 'doctor') && (
+                        <ConnectVirtually />
+                    )}
 
                     {activeTab === 'admin_staff' && user.role === 'admin' && (
                         <div>
@@ -563,7 +568,7 @@ export function Dashboard() {
                             <div className="lg:col-span-2">
                                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
                                     <h3 className="text-xl font-black uppercase tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
-                                        <ShoppingCart className="w-5 h-5 text-indigo-600" /> KLU Pharmacy Inventory
+                                        <ShoppingCart className="w-5 h-5 text-indigo-600" /> KL Virtual Med Pharmacy Inventory
                                     </h3>
                                     <div className="w-full sm:w-64">
                                         <input 

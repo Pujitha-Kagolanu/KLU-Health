@@ -58,7 +58,7 @@ export function AuthProvider({ children }) {
                     username: 'admin',
                     email: 'admin@klu.com',
                     role: 'admin',
-                    name: 'KLU Admin'
+                    name: 'KL Virtual Med Admin'
                 }
                 setUser(adminUser)
                 localStorage.setItem('klu_hospital_user', JSON.stringify(adminUser))

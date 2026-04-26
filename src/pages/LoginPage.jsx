@@ -63,7 +63,7 @@ export function LoginPage() {
             <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 shadow-sm">
                 
                 <h2 className="text-2xl font-bold text-center text-slate-800 dark:text-slate-100 tracking-tight mb-2">
-                    KLU HOSPITALS
+                    KL VIRTUAL MED
                 </h2>
                 <p className="text-slate-500 text-center text-xs mb-6 uppercase font-semibold tracking-wider">
                     {isLogin ? 'Secure Authentication' : 'Create Patient ID'}

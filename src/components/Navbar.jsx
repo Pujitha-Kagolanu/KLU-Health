@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
-import { LogOut, User, Sun, Moon, Menu, X, Calendar, CheckSquare, Award, ShoppingCart, UserPlus, Home, TrendingUp, Edit } from 'lucide-react'
+import { LogOut, User, Sun, Moon, Menu, X, Calendar, CheckSquare, Award, ShoppingCart, UserPlus, Home, TrendingUp, Edit, Video } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link, useLocation } from 'react-router-dom'
 
@@ -9,7 +9,35 @@ export function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const location = useLocation()
 
-    if (!user) return null
+    if (!user) {
+        return (
+            <nav className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-50 transition-colors duration-300">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="flex items-center justify-between h-16">
+                        <div className="flex items-center">
+                            <span className="text-lg font-black tracking-widest text-slate-900 dark:text-slate-50">
+                                KL VIRTUAL MED
+                            </span>
+                        </div>
+                        <div className="flex items-center gap-4">
+                            <button
+                                onClick={toggleTheme}
+                                className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                            >
+                                {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-500" /> : <Moon className="w-4 h-4 text-indigo-600" />}
+                            </button>
+                            <Link
+                                to="/login"
+                                className="px-4 py-2 bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-slate-200 text-white dark:text-slate-900 rounded-xl text-xs font-bold tracking-widest transition shadow-sm"
+                            >
+                                SIGN IN
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        )
+    }
 
     const menuItems = []
     if (user.role === 'admin') {
@@ -21,8 +49,12 @@ export function Navbar() {
         menuItems.push({ id: 'book_appointment', label: 'BOOK VISIT', icon: Calendar, path: '/portal' })
         menuItems.push({ id: 'patient_orders', label: 'CONSULTATIONS', icon: CheckSquare, path: '/portal' })
     }
+    if (user.role === 'patient') {
+        menuItems.push({ id: 'connect_virtually', label: 'CONNECT VIRTUALLY', icon: Video, path: '/portal' })
+    }
     if (user.role === 'doctor') {
         menuItems.push({ id: 'schedules', label: 'MY SCHEDULES', icon: Award, path: '/portal' })
+        menuItems.push({ id: 'connect_virtually', label: 'CONNECT VIRTUALLY', icon: Video, path: '/portal' })
     }
     if (user.role === 'pharmacist') {
         menuItems.push({ id: 'pharma_cart', label: 'PHARMACY BILLING', icon: ShoppingCart, path: '/portal' })
@@ -35,7 +67,7 @@ export function Navbar() {
                     {/* Logo / Capitals */}
                     <div className="flex items-center">
                         <span className="text-lg font-black tracking-widest text-slate-900 dark:text-slate-50">
-                            KLU HOSPITALS
+                            KL VIRTUAL MED
                         </span>
                     </div>
 
@@ -57,7 +89,7 @@ export function Navbar() {
                                     key={item.id}
                                     to={item.path || '/portal'}
                                     onClick={() => item.id && setActiveTab(item.id)}
-                                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold tracking-wider transition ${isCurrent ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                                    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold tracking-wider transition ${isCurrent ? 'text-slate-900 dark:text-white font-black' : 'text-slate-600 dark:text-slate-400'} hover:bg-slate-100 dark:hover:bg-slate-800`}
                                 >
                                     <Icon className="w-4 h-4" />
                                     {item.label}
@@ -119,7 +151,7 @@ export function Navbar() {
                     >
                         <div className="flex justify-between items-center">
                             <span className="text-lg font-black tracking-widest text-slate-900 dark:text-slate-50">
-                                KLU HOSPITALS
+                                KL VIRTUAL MED
                             </span>
                             <button
                                 onClick={() => setIsMenuOpen(false)}
@@ -150,7 +182,7 @@ export function Navbar() {
                                             if (item.id) setActiveTab(item.id)
                                             setIsMenuOpen(false)
                                         }}
-                                        className={`w-full max-w-sm flex items-center justify-center gap-3 py-4 rounded-2xl text-base font-bold tracking-widest transition ${isCurrent ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 shadow-xl' : 'text-slate-600 dark:text-slate-400 border border-slate-100 dark:border-slate-800 hover:bg-slate-50'}`}
+                                        className={`w-full max-w-sm flex items-center justify-center gap-3 py-4 rounded-2xl text-base font-bold tracking-widest transition ${isCurrent ? 'text-slate-900 dark:text-white font-black' : 'text-slate-600 dark:text-slate-400'} border border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-900`}
                                     >
                                         <Icon className="w-5 h-5" />
                                         {item.label}
